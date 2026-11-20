@@ -9,7 +9,7 @@
 | **Reference** | `packages/web/src/stat-card/stat-card.css` · `packages/react/src/stat-card/StatCard.jsx` |
 | **Figma** | Stat Card (`431:11996`) on page `1517:15118` |
 | **Decision** | DDR-031 |
-| **Last updated** | 2026-09 |
+| **Last updated** | 2026-11-20 |
 
 ---
 
@@ -111,4 +111,15 @@ one.
   `Type` still enumerates five values and `Border` still means the accent bar.
   Renaming a property detaches live instances, so it needs a deliberate pass
   rather than a drive-by rename.
-- **No `neutral` delta in Figma.** Code has it; the set draws up and down only.
+- **Figma colours the change by meaning; code colours it by direction.** Since
+  2026-11-20 the Figma `Trend` type has `Change` = `Worse` (`Status/Error`),
+  `Better` (`Status/Success`) or `Neutral` (`Text/Secondary`), chosen by what the
+  change means for that measure: HbA1c going down is Better, HDL going down is
+  Worse. Code's `deltaTone` is `up` / `down` / `neutral` and defaults to the sign
+  of `delta`, so `-0.2` on HDL renders as "down" with the down colour whether or
+  not that is good. Clinical trends need the meaning, not the sign; code should
+  take `better` / `worse` / `neutral` and stop inferring from the sign.
+- **Trend icon and unit are Figma only.** The Figma set has `Show trend icon`
+  (with a `Trend icon` swap between `data/trend-up` and `data/trend-down`) and
+  `Show unit` (Body S, `Text/Secondary`, baseline-aligned after the value). Code
+  has neither: put the unit in the value string for now.
