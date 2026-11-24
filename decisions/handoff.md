@@ -13,6 +13,14 @@ before writing MAUI, so a finding filed only here is a finding lost.
 
 ## Start here — next session
 
+> **2026-11-24 (WISDM design, continued):** main is current; nothing is waiting
+> to merge after this handoff. Since 11-12: an AI-assisted social history
+> prototype (G1–G3), a WISDM **Trends** page (A3) with its own card heading,
+> the **Stat Card** gained a trend icon, a unit and `Change` by meaning, *Get the
+> files* was reorganised by technology (#148), and the Blazor NuGet was verified
+> by pack + a real consumer build. Open DS items are listed in the 2026-11-24
+> checkpoint. Read it before WISDM or Stat Card work.
+>
 > **2026-11-12 (WISDM design session; branch `claude/upbeat-ptolemy-snz2c5`):**
 > WISDM concepts live in the **DESIGN CONCEPTS — Diabetes view + DCN switch**
 > section (`6491:5137`) on *Adoption WISDM* (`5304:10523`); the design lead has
@@ -162,6 +170,60 @@ re-verified in the file by this session).
 **Before any destructive Figma edit, re-count instances yourself.** Twice this
 session a count from a previous step was wrong, and both times the guard in the
 delete script — not the plan — is what caught it.
+
+---
+
+## Checkpoint — 2026-11-24 (WISDM Trends page; AI prototype; Stat Card; Get the files)
+
+**Design system changes (Figma unless stated)**
+
+| Change | Where | Code status |
+|---|---|---|
+| Stat Card `Trend` type: `Show trend icon` + `Trend icon` swap (trend-up/down), `Show unit`, text props (Title, Value, Unit, Change, Period), and `Change` = Worse / Better / Neutral, chosen by **clinical meaning, not direction** | `431:11996` | Gap: code colours `deltaTone` by sign; no unit or icon. Recorded in `components/stat-card/spec.md` |
+| `WISDM/Trends card heading`: title inside the white card, Heading S, Interactive/Primary. Trends page only; the Diabetes view keeps `WISDM/Card header` (grey bar) | `7125:10995` | Product component, no code |
+| `WISDM/AI field note`: Suggested / Inferred / Accepted / Not found, for fields an AI tool filled from free text | `6818:7256` | Prototype only |
+| *Get the files* reorganised by technology, with one shared "Get access to the .NET feed" section (classic token with `read:packages`, SSO authorisation, token as password, 401 checklist); same steps in the Blazor package README | website, `packages/blazor` | Merged in #148. The README reaches feed installs only from the next NuGet release |
+
+**Verified:** `DHCW.SingleRecord.Blazor` 0.6.0 packs with .NET 10, passes the
+publish workflow's content check, and a fresh Blazor app installs it and
+publishes every stylesheet to `_content/DHCW.SingleRecord.Blazor/css/`. Whether
+0.6.0 is on the org feed was not checked (needs org credentials).
+
+**Open DS items**
+
+1. `Progress/Bar` Segmented is fixed at 5 segments. The Trends page's 9-segment
+   care-processes bar is a **detached** copy. Needs a segment-count property or
+   fill-width segments.
+2. Stat card in code: take `better` / `worse` / `neutral` instead of inferring from
+   the sign; add unit and trend icon.
+3. Timeline `Action 1/2` links (11-12) are still Figma-only.
+4. Next NuGet release (0.6.1+) ships the new Blazor README; until then point
+   developers at the website's feed-access section.
+
+**WISDM (Adoption WISDM page, section `6491:5137`)**
+
+- **G1–G3** (`6821:9524`, `6821:9632`, `6821:9740`): AI-assisted social history in
+  the DCN (notes box sent to the AI, suggested / inferred / accepted fields).
+  Open: what is sent to Azure OpenAI (IG, clinical safety), and saving with
+  unaccepted suggestions.
+- **A3 · Trends** (`7108:10690`): summary band (diagnosis, diagnosed, treatment,
+  complications, last annual review, setting) → 6 trend stat cards → three
+  columns by priority: glucose / HbA1c / body measurements · care plan / risk
+  scores · reviews due / appointments and team. Medication card removed
+  (summarised in the band). All values are demo data.
+- Diabetes view cards: Tests gained HbA1c (POCT, boronate affinity), FBC, CRP,
+  antibodies, C-peptide; Problem list gained hypertension and asthma.
+
+**Talking points for the working group** (assumptions drawn into A3)
+
+- Which boards send capillary glucose, ketones and ward observations to the CDR?
+  CGM data is in vendor clouds, not the CDR.
+- Individual HbA1c / BP targets as structured fields (Care plan, marked
+  *Proposed field*).
+- May WISDM calculate QRISK3 and KFRE (licensing; DCB0129/0160, possible medical
+  device)? KFRE shown as *Not calculated* when eGFR ≥ 60.
+- Hypo plan and sick day rules: recorded anywhere digital on the ward?
+- Inpatient diabetes team referrals: digital or phone/paper?
 
 ---
 
@@ -3528,6 +3590,10 @@ This week's accepted changes (now reflected in Figma, tokens, and docs):
 | Progress/Timeline | 1747:149 | `Action 1` / `Action 2` link slots (2026-11-12) |
 | WISDM concepts section | 6491:5137 | On Adoption WISDM `5304:10523` |
 | WISDM card header / row / result row | 6491:5146 / 6491:5138 / 6491:5141 | Local components for Diabetes view cards |
+| Stat Card | 431:11996 | Trend icon, unit and `Change` (Worse / Better / Neutral) added 2026-11-24 |
+| WISDM/Trends card heading | 7125:10995 | Trends page card title |
+| WISDM/AI field note | 6818:7256 | AI suggestion states for form fields |
+| WISDM A3 · Trends | 7108:10690 | Inpatient / MDT trends page |
 | Border/Focus variable | VariableID:203:105 | Cyan/700 focus ring (DDR-006) |
 | Link component set | 1633:320 | On the Buttons page (1318:14904), below the Button frame |
 | Interactive/Destructive | VariableID:203:94 | Red/600 — error borders, destructive actions |
