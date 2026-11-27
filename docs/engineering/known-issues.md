@@ -1790,6 +1790,30 @@ Verified by planting the single backslash back and confirming exit 1.
 
 ---
 
+### Pages deploy fails now and then: "No artifacts named github-pages"
+
+**Symptom:** an intermittent failure email, *Run failed: Deploy DS site (website
++ Storybook) to GitHub Pages - main*, often from a scheduled run. The build and
+`upload-pages-artifact` steps are green; `deploy-pages` then logs
+`Found 0 artifact(s)` and `No artifacts named "github-pages" were found for this
+workflow run`. Re-running the job passes.
+
+**Why:** GitHub's artifact API is eventually consistent. The upload has
+finished, but the lookup straight after it sometimes does not see it yet. It is
+not our build, and not the storage quota (that fails at the upload, with
+`Artifact storage quota has been hit`). The hourly schedule on the org repo
+turns a rare blip into a regular email.
+
+**Fix (2026-11-26):** `deploy-pages.yml` runs `deploy-pages` with
+`continue-on-error`, waits 60 seconds and tries once more only if the first
+attempt failed. If the retry fails too, the job still goes red, so a real outage
+is not hidden. The Pages URL is taken from whichever attempt succeeded.
+
+**Not mechanised:** the failure cannot be planted; it depends on GitHub's API
+timing. If it still fails after the retry, check githubstatus.com, then re-run.
+
+---
+
 ## Testing & verification
 
 ### Prove a check fails before trusting that it passes
