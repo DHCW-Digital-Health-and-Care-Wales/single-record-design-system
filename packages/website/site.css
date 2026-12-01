@@ -197,6 +197,9 @@ body {
   border-left: 3px solid transparent;
 }
 .sidebar a:hover { background: var(--sr-color-surface-subtle); }
+/* Pages that belong to the one above them (the per-technology Get the files
+   pages). Indented so they read as part of it, not as peers. */
+.sidebar a.sidebar__sub { padding-left: 40px; font-size: 14px; }
 .sidebar a[aria-current="page"] {
   color: var(--sr-color-interactive-link);
   font-weight: 500;

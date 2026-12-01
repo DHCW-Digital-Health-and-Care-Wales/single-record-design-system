@@ -188,9 +188,10 @@ export function checkText(text, { role = 'body', today = new Date() } = {}) {
   if (CASING_ROLES.has(role)) {
     let plain = s;
     for (const p of PROPER_PHRASES) plain = plain.split(p).join('X');
-    // A capital after a colon, dash, slash or full stop starts a new phrase
-    // ("Type: Fill", "Do / Don't", "It is an event. Inset text is the page.").
-    plain = plain.replace(/([:—–./]|\s-)\s+[A-Z]/g, (m) => m.toLowerCase());
+    // A capital after a colon, dash, slash, full stop, question mark or
+    // exclamation mark starts a new phrase ("Type: Fill", "Do / Don't",
+    // "It is an event. Inset text is the page.", "New to this? Start here").
+    plain = plain.replace(/([:—–./?!]|\s-)\s+[A-Z]/g, (m) => m.toLowerCase());
     // A patient name inside copy ("Back to JOHN, Elvet George") keeps its capitals.
     plain = plain.replace(/\b[A-Z][A-Z'-]+, [A-Z][a-zà-ÿ'-]+(?: [A-Z][a-zà-ÿ'-]+)*/g, 'X');
     const words = plain.replace(/[“”"()[\]:,.?!]/g, ' ').split(/\s+/).filter(Boolean);

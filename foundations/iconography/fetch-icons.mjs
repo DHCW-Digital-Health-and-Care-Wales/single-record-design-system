@@ -130,6 +130,8 @@ const ICONS = [
   { domain: 'action', name: 'play',      lucide: 'play' },
   { domain: 'action', name: 'expand',    lucide: 'maximize-2' },
   { domain: 'action', name: 'collapse',  lucide: 'minimize-2' },
+  { domain: 'action', name: 'zoom-in',   lucide: 'zoom-in', note: 'image and document viewers: magnify. Pairs with action/zoom-out' },
+  { domain: 'action', name: 'zoom-out',  lucide: 'zoom-out', note: 'image and document viewers: reduce magnification. Pairs with action/zoom-in' },
   { domain: 'action', name: 'unlock',    lucide: 'lock-open', note: 'pairs with action/lock; a lock state with no unlock counterpart is incomplete' },
   { domain: 'action', name: 'watchlist', lucide: 'binoculars', note: 'under active monitoring; distinct from bookmark (save) and star (personal attention)' },
   { domain: 'action', name: 'watchlist-off', custom: 'watchlist-off', note: 'not on the watch list / remove from it, in the eye/eye-off and torch-on/torch-off pattern. Lucide has no binoculars-off; drawn in foundations/iconography/custom/ from binoculars plus Lucide\'s off slash' },

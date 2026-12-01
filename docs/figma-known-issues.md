@@ -287,6 +287,25 @@ the guard into the destructive script, not into the plan.
 
 **Status:** Workaround only. 2026-09-21.
 
+### A Modal instance does not grow when its slot content grows
+
+**Symptom:** content added to the `Modal Content` slot of a copied Modal instance is cut
+off at the bottom: the footer buttons disappear. The slot reports the right height
+(hugging its content), the Modal keeps its old one, and `primaryAxisSizingMode = 'AUTO'`
+or `layoutSizingVertical = 'HUG'` changes nothing.
+
+**Why:** not established. Seen 2026-11-30 on a cloned Medium Modal after inserting an
+error summary and a field message into the slot; an uncloned instance built the same way
+grew normally.
+
+**Fix:** resize the instance to fit once (`slot.height` + header, dividers, footer and
+padding, 176px for Medium), then set `primaryAxisSizingMode = 'AUTO'` again. Check the
+footer is visible in a screenshot after any change to slot content.
+
+**Prevented by:** nothing mechanical; the screenshot is the check.
+
+---
+
 ### Swapping a component replaces default text that looked like content
 
 **Symptom:** After `swapComponent()` onto the merged banner set, four live
@@ -462,6 +481,22 @@ was rebuilt from its repo SVG, which breaks the binocular outline at the slash i
 check is the swap test above, run with `use_figma` after any icon import.
 
 **Status:** Resolved 2026-11-12.
+
+**Missed one (found 2026-11-30):** `Icon/nav/home` (`190:100`) had been renamed
+`overnight`, so the sweep, which selected components by the `Icon/` prefix, skipped it.
+It is the Button's default leading and trailing icon, so every Button carried its colour
+override on two layers called `Vector`, and any icon swapped into a Button came out in
+`Text/Primary` (black on a Primary button). Fixed by renaming it back, merging it, and
+re-binding the icon stroke on all 48 Button variants to the label's colour variable.
+Instances swapped before the fix keep the old colour until the icon is swapped again.
+When sweeping icons, select by the page's icon frame, not by name.
+
+**Link had no icon at all (fixed 2026-11-30):** its `LeadingIcon` was an empty 16px
+frame with a dashed border on all 24 variants, so "Leading icon" showed a dashed box.
+Each variant now holds an `Icon/nav/chevron-left` instance with its stroke bound to the
+label's colour variable, exposed as the `Icon` instance-swap property (eye on "View"
+links). The slot is hidden by default, so editing it needs the slot made visible first
+(see "`findOne` cannot see a layer that is hidden in the main component").
 
 ---
 

@@ -78,7 +78,7 @@ Adding an SVG straight into `svg/` without a generator entry is what produced fo
 
 <!-- BEGIN GENERATED CATALOGUE — edit fetch-icons.mjs, then run npm run sync:icons -->
 
-**148 SR aliases across 12 domains.**
+**150 SR aliases across 12 domains.**
 
 Every row below is generated from the `ICONS` array in `fetch-icons.mjs`. Do not edit this section by hand — add the icon to the generator, run `npm run sync:icons`, and the table follows.
 
@@ -116,7 +116,7 @@ Every row below is generated from the `ICONS` array in `fetch-icons.mjs`. Do not
 | nav/support | circle-help | NavSupport |  |
 | nav/feedback | message-square-text | NavFeedback |  |
 
-### Actions & editing (31)
+### Actions & editing (33)
 
 | SR alias | Lucide glyph | Component name | Notes |
 |---|---|---|---|
@@ -148,6 +148,8 @@ Every row below is generated from the `ICONS` array in `fetch-icons.mjs`. Do not
 | action/play | play | ActionPlay |  |
 | action/expand | maximize-2 | ActionExpand |  |
 | action/collapse | minimize-2 | ActionCollapse |  |
+| action/zoom-in | zoom-in | ActionZoomIn | image and document viewers: magnify. Pairs with action/zoom-out |
+| action/zoom-out | zoom-out | ActionZoomOut | image and document viewers: reduce magnification. Pairs with action/zoom-in |
 | action/unlock | lock-open | ActionUnlock | pairs with action/lock; a lock state with no unlock counterpart is incomplete |
 | action/watchlist | binoculars | ActionWatchlist | under active monitoring; distinct from bookmark (save) and star (personal attention) |
 | action/watchlist-off | custom (`custom/watchlist-off.svg`) | ActionWatchlistOff | not on the watch list / remove from it, in the eye/eye-off and torch-on/torch-off pattern. Lucide has no binoculars-off; drawn in foundations/iconography/custom/ from binoculars plus Lucide's off slash |

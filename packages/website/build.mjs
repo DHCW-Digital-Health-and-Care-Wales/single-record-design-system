@@ -531,6 +531,11 @@ const SECTIONS = [
       { href: 'index.html', label: 'SR Design System' },
       { href: 'how-to-use.html', label: 'How to use' },
       { href: 'get-the-files.html', label: 'Get the files' },
+      { href: 'get-the-files-html.html', label: 'HTML, Razor or ASP.NET', sub: true },
+      { href: 'get-the-files-react.html', label: 'React', sub: true },
+      { href: 'get-the-files-blazor.html', label: 'Blazor', sub: true },
+      { href: 'get-the-files-maui.html', label: '.NET MAUI', sub: true },
+      { href: 'get-the-files-dotnet-access.html', label: '.NET feed access', sub: true },
       { href: 'figma.html', label: 'Using Figma' },
       { href: 'storybook.html', label: 'Using Storybook' },
       { href: 'changelog.html', label: "What's new" },
@@ -610,7 +615,7 @@ function shell({ title, prefix, sectionId, activeHref, body, extraHead = '', ext
         <div class="sidebar__inner">
           <p class="sidebar__title">${section.label}</p>
           ${section.side.map((n) =>
-            `<a href="${prefix + n.href}"${n.href === activeHref ? ' aria-current="page"' : ''}>${n.label}</a>`).join('')}
+            `<a href="${prefix + n.href}"${n.sub ? ' class="sidebar__sub"' : ''}${n.href === activeHref ? ' aria-current="page"' : ''}>${n.label}</a>`).join('')}
         </div>
        </nav>`
     : '';
@@ -5132,44 +5137,277 @@ broken, incorrect or inaccessible. Use
 not exist yet.</p>`,
 });
 
+/* Get the files: a chooser page plus one page per technology.
+ *
+ * It used to be one long page with every technology on it and anchors between
+ * them. People landed in the wrong section and mixed up the instructions (a
+ * React developer following the NuGet steps, a Blazor developer installing
+ * Node), and the page assumed you already had a working project. Each page now
+ * stands alone and starts from what you need to install. */
+const GET_FILES_OTHERS = `<p>Not your technology? <a href="get-the-files.html">Choose another one</a>.</p>`;
+
 addPage({
   file: 'get-the-files.html', url: 'get-the-files.html', title: 'Get the files',
   section: 'Get started', sectionId: 'get-started', activeHref: 'get-the-files.html', prefix: '',
   body: `
 <p class="breadcrumbs">Get started</p>
 <h1>Get the files</h1>
-<p class="lede">How to add the design system to an application. Pick what you are building: each
-section has everything you need for that technology, from install to first use.</p>
+<p class="lede">Pick the page for what your project is built with. Each page has everything for that
+one technology, from installing the tools to showing your first component. You do not need to read
+the others.</p>
+
+<h2>Which one is my project?</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>If your project&hellip;</th><th>Go to</th></tr></thead>
+<tbody>
+<tr><td>Has web pages ending <code>.html</code>, <code>.cshtml</code> or <code>.aspx</code>, or you only want the styling</td><td><a href="get-the-files-html.html">HTML, Razor or ASP.NET</a></td></tr>
+<tr><td>Is a React app, or you are starting a new one</td><td><a href="get-the-files-react.html">React</a></td></tr>
+<tr><td>Is a .NET solution with <code>.razor</code> files</td><td><a href="get-the-files-blazor.html">Blazor</a></td></tr>
+<tr><td>Is the phone or tablet app, with <code>.xaml</code> files</td><td><a href="get-the-files-maui.html">.NET MAUI</a></td></tr>
+</tbody></table></div>
+<p><strong>Not sure?</strong> Ask your team lead before you install anything. The tools for each one
+are different, and installing the wrong ones is the most common way to lose a morning.</p>
 
 <div class="cards">
-  <a class="card" href="#html"><h3>Plain HTML, Razor or ASP.NET</h3><p>No install and no build step. Download one stylesheet and link it.</p></a>
-  <a class="card" href="#react"><h3>React</h3><p>Install from npm. No account or token needed.</p></a>
-  <a class="card" href="#blazor"><h3>Blazor</h3><p>Install the NuGet package. Needs a GitHub token first.</p></a>
-  <a class="card" href="#maui"><h3>.NET MAUI</h3><p>Install the NuGet package. Needs a GitHub token first.</p></a>
-  <a class="card" href="#offline"><h3>No access to npmjs.org</h3><p>Install the npm packages from a release download instead.</p></a>
-  <a class="card" href="#files"><h3>Just the files</h3><p>Every stylesheet, the icon sprite and the icon script, to download.</p></a>
+  <a class="card" href="get-the-files-html.html"><h3>HTML, Razor or ASP.NET</h3><p>Nothing to install. Download one stylesheet and link it.</p></a>
+  <a class="card" href="get-the-files-react.html"><h3>React</h3><p>Install from npm. Starts from an empty computer if you need it to.</p></a>
+  <a class="card" href="get-the-files-blazor.html"><h3>Blazor</h3><p>Install the NuGet package. Needs a GitHub token first.</p></a>
+  <a class="card" href="get-the-files-maui.html"><h3>.NET MAUI</h3><p>Install the NuGet package. Needs a GitHub token first.</p></a>
 </div>
 
-<h2 id="html">Plain HTML, Razor or ASP.NET</h2>
-<p>Download <a href="downloads/single-record.css" download>single-record.css</a>, put it in your
-project, and link it. That is the whole of the minimum.</p>
+<h2>What each one needs on your computer</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Technology</th><th>Editor</th><th>Also install</th><th>The design system comes from</th></tr></thead>
+<tbody>
+<tr><td>HTML, Razor or ASP.NET</td><td>Whatever you already use</td><td>Nothing</td><td>A file you download from this site</td></tr>
+<tr><td>React</td><td><strong>VS Code</strong></td><td>Node.js (npm comes with it)</td><td>npm</td></tr>
+<tr><td>Blazor</td><td><strong>Visual Studio</strong></td><td>A GitHub token</td><td>GitHub Packages (NuGet)</td></tr>
+<tr><td>.NET MAUI</td><td><strong>Visual Studio</strong></td><td>The .NET MAUI workload and a GitHub token</td><td>GitHub Packages (NuGet)</td></tr>
+</tbody></table></div>
+<div class="callout"><p><strong>VS Code and Visual Studio are different programs.</strong> The names
+are nearly the same, but VS Code is a light editor used for React and web work, and Visual Studio is
+the large Microsoft tool used for .NET (Blazor and MAUI). Install the one your technology needs.</p></div>
+
+<h2 id="files">All the files</h2>
+<p>Every stylesheet and icon file, to download directly. Most people only need the first one, and
+only for <a href="get-the-files-html.html">HTML, Razor or ASP.NET</a>.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>File</th><th>What it is</th><th>Do you need it?</th></tr></thead>
+<tbody>
+<tr><td><a href="downloads/single-record.css" download><code>single-record.css</code></a></td>
+    <td>Font, tokens, typography utilities and every component, in one file.</td>
+    <td><strong>Yes.</strong> Start here.</td></tr>
+<tr><td><a href="downloads/foundations.css" download><code>foundations.css</code></a></td>
+    <td>Font, tokens and typography utilities &mdash; <em>no</em> component styles.</td>
+    <td>If you use the React package. Each component brings its own stylesheet, so this is the other half.</td></tr>
+<tr><td><a href="downloads/single-record-dark.css" download><code>single-record-dark.css</code></a></td>
+    <td>Dark-mode token overrides. Load it <em>after</em> the file above.</td>
+    <td>Only if your product supports dark mode. These values are still provisional.</td></tr>
+<tr><td><a href="downloads/icons.js" download><code>icons.js</code></a></td>
+    <td>The icon set as an ES module: <code>iconMarkup(name)</code> returns the SVG.</td>
+    <td>If you are building markup in JavaScript.</td></tr>
+<tr><td><a href="downloads/sprite.svg" download><code>sprite.svg</code></a></td>
+    <td>The same icons as one SVG sprite, referenced with <code>&lt;use&gt;</code>.</td>
+    <td>If you are writing plain HTML or Razor, with no JavaScript.</td></tr>
+<tr><td><code>downloads/components/&lt;name&gt;.css</code></td>
+    <td>One component's stylesheet on its own.</td>
+    <td>Only if you are adopting a single component and cannot take the whole file.</td></tr>
+</tbody></table></div>
+<div class="callout"><p>These files are generated from the same source this website renders, every
+time the site is built. There is no hand-maintained copy to fall out of date — but equally, they are
+a snapshot: re-download after a release rather than assuming what you have is current.</p></div>
+
+<h2>Where the JavaScript is</h2>
+<p>Mostly, there isn't any, and that is deliberate. The HTML layer is markup and CSS: a button is a
+<code>&lt;button&gt;</code>, a table is a <code>&lt;table&gt;</code>. Behaviour that genuinely needs
+code, such as opening a modal or a date picker, lives in the framework wrappers rather than in a
+loose script you have to wire up:</p>
+<ul>
+  <li><strong>React</strong> — the components in <code>packages/react</code>. JSX source, which any
+  React setup compiles as part of its own build; there is no pre-built browser file, and one is only
+  needed by a project with no build step at all.</li>
+  <li><strong>Blazor</strong> — nothing to wire up, because there are no Blazor components. You
+  write the markup with the <code>sr-*</code> classes and bind your own handlers, exactly as the
+  Blazor tab in every code window on this site shows.</li>
+  <li><strong>MAUI</strong> — native XAML, with its own token and style layer. It does not use the
+  web layer at all.</li>
+</ul>
+
+<h2>If something is not working</h2>
+<p>Every component page has a code window with an HTML, React, Blazor and MAUI tab; the markup there
+is checked on every build. If a file or a package is wrong, missing or out of date, say so on
+<a href="contributions.html">Contributions</a>.</p>
+
+<p>Working in a checkout of the repository itself, rather than using it as a dependency? Clone
+<a href="https://github.com/DHCW-Digital-Health-and-Care-Wales/single-record-design-system" target="_blank" rel="noopener">the org repo</a>, then:</p>
+<div class="codepanel"><pre><code>npm install
+npm run build:web    # writes packages/web/dist/</code></pre></div>`,
+});
+
+addPage({
+  file: 'get-the-files-html.html', url: 'get-the-files-html.html', title: 'Get the files: HTML, Razor or ASP.NET',
+  section: 'Get started', sectionId: 'get-started', activeHref: 'get-the-files-html.html', prefix: '',
+  body: `
+<p class="breadcrumbs">Get started &rsaquo; <a href="get-the-files.html">Get the files</a></p>
+<h1>HTML, Razor or ASP.NET</h1>
+<p class="lede">For web pages you write by hand: plain HTML, Razor (<code>.cshtml</code>) or
+ASP.NET (<code>.aspx</code>), including .NET Framework 4.8. Nothing to install and no build step.</p>
+${GET_FILES_OTHERS}
+
+<h2>1. Download the stylesheet</h2>
+<p>Download <a href="downloads/single-record.css" download>single-record.css</a> and put it in your
+project, for example in a <code>css</code> folder.</p>
+
+<h2>2. Link it</h2>
+<p>Add this line inside the <code>&lt;head&gt;</code> of your page, or of your layout page so every
+page gets it. Change the path if you put the file somewhere else.</p>
 <div class="codepanel"><pre><code>&lt;link rel="stylesheet" href="/css/single-record.css"&gt;</code></pre></div>
 <p>It contains the font, every design token, the typography utilities and all
-${WEB_COMPONENT_COUNT} component stylesheets, so nothing else has to be fetched or configured. Now any
-markup you copy from a component page on this site will look right. For icons, add
-<a href="downloads/sprite.svg" download>sprite.svg</a> too (see <a href="#icons">Using an icon</a>).</p>
+${WEB_COMPONENT_COUNT} component stylesheets, so nothing else has to be fetched or configured.</p>
+
+<h2>3. Copy markup from a component page</h2>
+<p>Every component page on this site has a code window. Choose its <strong>HTML</strong> tab, copy the
+markup into your page and it will look right.</p>
+<div class="codepanel"><pre><code>&lt;button class="sr-button sr-button--primary" type="submit"&gt;Save record&lt;/button&gt;</code></pre></div>
+
 <div class="callout"><p><strong>No npm, no build step, no network.</strong> Roboto is embedded in the
 stylesheet itself, so there is no font request to be blocked by a firewall or proxy. If
 <code>npm install</code> is failing on your machine, this route works regardless &mdash; and the
 design system adds no third-party dependencies of its own, so whatever is failing is in the
-toolchain rather than in these packages.</p>
-<p>One thing to watch: opening the page straight from disk with <code>file://</code> works for
-everything except the sprite icons, where a cross-file <code>&lt;use&gt;</code> is blocked and fails
-silently. Serve the folder over HTTP, or use <code>icons.js</code> instead.</p></div>
+toolchain rather than in these packages.</p></div>
 <p>This also suits a React app where you write the markup yourself and only want the styling. What it
-does not give you is the React components &mdash; for those, see <a href="#react">React</a>.</p>
+does not give you is the React components &mdash; for those, see
+<a href="get-the-files-react.html">React</a>.</p>
 
-<h2 id="react">React</h2>
+<h2 id="icons">Using an icon</h2>
+<p>Download <a href="downloads/sprite.svg" download>sprite.svg</a>, put it in your project, and point
+to an icon in it by name. No JavaScript is needed.</p>
+<div class="codepanel"><pre><code>&lt;span class="sr-icon sr-icon--sm"&gt;
+  &lt;svg aria-hidden="true" focusable="false"&gt;&lt;use href="/assets/sprite.svg#icon-nav-search"&gt;&lt;/use&gt;&lt;/svg&gt;
+&lt;/span&gt;</code></pre></div>
+<div class="callout"><p><strong>The sprite has to be served over HTTP from your own site.</strong>
+Browsers refuse to read it on a page opened straight from disk (<code>file://</code>) or from
+another domain, and the icon is simply missing, with no error. If your icons do not appear, check
+that first. Building pages in JavaScript instead? Use
+<a href="downloads/icons.js" download>icons.js</a>, which has no such limit.</p></div>
+
+<h2>Updating</h2>
+<p>Download the file again after a release and replace yours. The <a href="changelog.html">changelog</a>
+says whether a release needs anything else from you. Most do not.</p>`,
+});
+
+addPage({
+  file: 'get-the-files-react.html', url: 'get-the-files-react.html', title: 'Get the files: React',
+  section: 'Get started', sectionId: 'get-started', activeHref: 'get-the-files-react.html', prefix: '',
+  body: `
+<p class="breadcrumbs">Get started &rsaquo; <a href="get-the-files.html">Get the files</a></p>
+<h1>React</h1>
+<p class="lede">The design system's React components, installed from npm. If you have never set up a
+React project, <a href="#start-here">start here</a>. If you already have one, go to
+<a href="#install">Add the design system</a>.</p>
+${GET_FILES_OTHERS}
+
+<h2 id="start-here">New to this? Start here</h2>
+<p>This takes you from a computer with nothing installed to a React app running in your browser.
+You do it once per computer (steps 1 and 2) and once per project (steps 3 to 6).</p>
+
+<h3>1. Install two programs</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Program</th><th>What it is</th><th>Where to get it</th></tr></thead>
+<tbody>
+<tr><td><strong>Node.js</strong></td><td>The engine that runs JavaScript tools on your computer. It
+includes <strong>npm</strong>, the tool that downloads packages, so there is nothing separate to
+install for npm.</td><td><a href="https://nodejs.org" target="_blank" rel="noopener">nodejs.org</a>.
+Choose the version marked <strong>LTS</strong> (long-term support).</td></tr>
+<tr><td><strong>VS Code</strong></td><td>A free code editor. You write your code and type commands
+in it.</td><td><a href="https://code.visualstudio.com" target="_blank" rel="noopener">code.visualstudio.com</a></td></tr>
+</tbody></table></div>
+<div class="callout"><p><strong>VS Code, not Visual Studio.</strong> Visual Studio is a different,
+much larger program used for .NET work (Blazor and MAUI). You do not need it for React.</p>
+<p>On an NHS Wales laptop you may not be allowed to install programs yourself. Ask your IT service
+desk for <strong>Node.js LTS</strong> and <strong>Visual Studio Code</strong>.</p></div>
+<p>React itself is <strong>not</strong> installed on your computer. Every project gets its own copy,
+in step 4.</p>
+
+<h3>2. Open a terminal and check</h3>
+<p>A <strong>terminal</strong> is a window where you type commands. Every command on this page is
+typed in a terminal, followed by <kbd>Enter</kbd> &mdash; not in a code file.</p>
+<p>In VS Code, open one from the menu: <strong>Terminal &rarr; New Terminal</strong>. It appears at
+the bottom of the window. Type each of these and press <kbd>Enter</kbd>:</p>
+<div class="codepanel"><pre><code>node -v</code></pre></div>
+<div class="codepanel"><pre><code>npm -v</code></pre></div>
+<p>Each one should print a version number, such as <code>v24.11.0</code>. If either says it is
+<strong>not recognised</strong>, close VS Code completely and open it again (a terminal only sees
+programs installed before it was opened). If it still fails, Node.js is not installed.</p>
+<div class="callout callout--warning"><p><strong>"Running scripts is disabled on this
+system"?</strong> Windows PowerShell, the default terminal on Windows, is blocking npm. Switch the
+terminal to Command Prompt instead: in the terminal panel, select the small arrow next to the
+<strong>+</strong> and choose <strong>Command Prompt</strong>, then run the command again. Do not
+change the security setting on a managed laptop; ask IT if Command Prompt is not available.</p></div>
+
+<h3>3. Go to the folder for your projects</h3>
+<p>Choose where your projects will live, for example a <code>Projects</code> folder in your
+Documents. Create it in File Explorer if it does not exist. Then move the terminal into it with
+<code>cd</code> (short for "change directory"):</p>
+<div class="codepanel"><pre><code>cd Documents\\Projects</code></pre></div>
+<p>The text before your cursor in the terminal shows the folder you are in. Commands act on that
+folder, which is why the folder matters.</p>
+
+<h3>4. Create the React project</h3>
+<div class="codepanel"><pre><code>npm create vite@latest my-app -- --template react</code></pre></div>
+<p>This uses <strong>Vite</strong>, the standard tool for starting a React project. It creates a new
+folder with a working React app inside it.</p>
+<p><strong><code>my-app</code> is the name of your project &mdash; replace it with your own.</strong>
+Use lowercase letters and hyphens, with no spaces, for example <code>ward-transfer</code>. The name
+you choose is used in three places:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Where</th><th>What it means</th></tr></thead>
+<tbody>
+<tr><td>The folder that is created</td><td>Your project lives in <code>Projects\\ward-transfer</code></td></tr>
+<tr><td>The <code>"name"</code> line in <code>package.json</code></td><td>The project's name for npm. You can leave it as it is</td></tr>
+<tr><td>The next command, <code>cd my-app</code></td><td>Type your own name there too: <code>cd ward-transfer</code></td></tr>
+</tbody></table></div>
+<p>The name is <strong>not</strong> what users see. The title in the browser tab is set in
+<code>index.html</code>, and you can change it whenever you like.</p>
+<p>The tool may ask one or two questions. Press <kbd>Enter</kbd> to accept the suggested answer. If
+it installs and starts the app for you, go to step 6.</p>
+
+<h3>5. Go into the project and install</h3>
+<div class="codepanel"><pre><code>cd my-app</code></pre></div>
+<div class="codepanel"><pre><code>npm install</code></pre></div>
+<p><code>npm install</code> reads the project's <code>package.json</code> (the list of packages the
+project needs, React included) and downloads them into a folder called <code>node_modules</code>.
+It takes a minute or two. Warnings in yellow are normal; red errors are not.</p>
+<p>Now open the project in VS Code: <strong>File &rarr; Open Folder</strong>, and choose your project
+folder. From now on, a new terminal in VS Code opens inside the project automatically.</p>
+
+<h3>6. Start the app</h3>
+<div class="codepanel"><pre><code>npm run dev</code></pre></div>
+<p>It prints an address such as <code>http://localhost:5173</code>. Open it in your browser to see
+the app. Leave the terminal running: when you save a file, the browser updates by itself.</p>
+<p>To stop the app, click in the terminal and press <kbd>Ctrl</kbd>+<kbd>C</kbd>. To start it again
+another day, open the project folder in VS Code, open a terminal and run <code>npm run dev</code>.
+You do not need <code>npm install</code> again unless <code>package.json</code> has changed.</p>
+
+<h3>What is in your project folder</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>File or folder</th><th>What it is</th><th>Do you edit it?</th></tr></thead>
+<tbody>
+<tr><td><code>package.json</code></td><td>The list of packages your project uses, and the commands such as <code>dev</code></td><td>Rarely. <code>npm install</code> updates it for you</td></tr>
+<tr><td><code>node_modules</code></td><td>The downloaded packages. Large, and rebuilt by <code>npm install</code></td><td>Never. Do not copy it, email it or commit it to Git</td></tr>
+<tr><td><code>src/main.jsx</code></td><td>The <strong>entry file</strong>: the first file that runs</td><td>Once, to add the design system (below)</td></tr>
+<tr><td><code>src/App.jsx</code></td><td>Your app's first screen</td><td>Yes. This is where you start</td></tr>
+<tr><td><code>index.html</code></td><td>The web page the app runs in. Holds the browser tab title</td><td>Only the title</td></tr>
+<tr><td><code>.gitignore</code></td><td>Tells Git which files to leave out. Already leaves out <code>node_modules</code></td><td>No</td></tr>
+</tbody></table></div>
+
+<h3>Joining a project that already exists</h3>
+<p>If your team already has a React project, skip steps 3 and 4. Get the project folder (usually with
+Git), open it in VS Code with <strong>File &rarr; Open Folder</strong>, then in a terminal run
+<code>npm install</code> once, followed by the start command in the project's README, usually
+<code>npm run dev</code>.</p>
+
+<h2 id="install">Add the design system</h2>
 <p>The packages are on npmjs.org. No registry configuration, no <code>.npmrc</code>, no token
 &mdash; a plain <code>npm install</code> works on your machine and in CI alike.</p>
 ${IS_PRERELEASE ? `<div class="callout callout--warning"><p><strong>${RELEASE_VERSION} is a release
@@ -5178,36 +5416,85 @@ range and reaches nobody who does not ask for it by name, which is why the comma
 <code>@next</code>. Take it if you have been asked to help test; otherwise wait for the stable
 release.</p></div>` : ''}
 <h3>1. Install</h3>
-<p>All four together &mdash; the React package depends on the other three, so installing it alone
-fails:</p>
+<p>In a terminal, <strong>inside your project folder</strong>, run this. Install all four together:
+the React package depends on the other three, so installing it alone fails.</p>
 <div class="codepanel"><pre><code>${NPM_INSTALL}</code></pre></div>
-<h3>2. Import</h3>
-<p>These paths are verified against each package's exports on every release &mdash; a release that
-cannot be installed and imported does not publish.</p>
-<div class="codepanel"><pre><code>// REQUIRED, once, in your entry file: font, tokens and typography.
-// Not single-record.css — each component brings its own styles.
-import "@dhcw/sr-web/foundations";
+<p>npm adds the four packages to your <code>package.json</code>, so anyone who runs
+<code>npm install</code> on the project later gets them too.</p>
 
-// Then whichever components this file uses. These four are only an example;
-// you never need to import a component you are not using.
-import { Button, Input, Navigation, PatientBanner } from "@dhcw/sr-react";
-
-// A single component can also be imported on its own.
-import Icon from "@dhcw/sr-react/icon";</code></pre></div>
+<h3>2. Load the foundations once, in the entry file</h3>
+<p>Open <code>src/main.jsx</code> (the entry file in a Vite project) and add this line near the
+top, with the other <code>import</code> lines:</p>
+<div class="codepanel"><pre><code>// Font, tokens and typography. Once, for the whole app.
+import "@dhcw/sr-web/foundations";</code></pre></div>
 <div class="callout"><p><strong>Import <code>foundations</code>, not <code>single-record.css</code>,
 when you are using the React package.</strong> Every React component already imports its own
 stylesheet, so loading the complete file on top of that ships every component stylesheet plus a
 second copy of each one you actually use. On a screen using seven components that is 238KB rather
 than 131KB &mdash; the same styling, 45% less of it.</p></div>
-<h3>3. Update later</h3>
+
+<h3>3. Use a component</h3>
+<p>In any file that shows a component, import it at the top. For example, replace everything in
+<code>src/App.jsx</code> with:</p>
+<div class="codepanel"><pre><code>import { Button } from "@dhcw/sr-react";
+
+export default function App() {
+  return &lt;Button type="primary"&gt;Save record&lt;/Button&gt;;
+}</code></pre></div>
+<p>Save the file and look at the browser: the button appears. Import only the components a file
+uses, for example <code>import { Button, Input, PatientBanner } from "@dhcw/sr-react";</code>. A
+single component can also be imported on its own, such as
+<code>import Icon from "@dhcw/sr-react/icon";</code>. These paths are checked on every release: a
+release that cannot be installed and imported does not publish.</p>
+<p>Every component page on this site has a code window with a <strong>React</strong> tab to copy
+from.</p>
+
+<h3 id="icons">Using an icon</h3>
+<div class="codepanel"><pre><code>import Icon from "@dhcw/sr-react/icon";
+
+&lt;Icon name="nav/search" size="sm" /&gt;</code></pre></div>
+
+<h3>Updating later</h3>
 <p>${IS_PRERELEASE
   ? `While you are on a release candidate, re-run the install command to move to a newer one. Once a
      stable release exists, install it without <code>@next</code> and updates arrive through
      <code>npm update</code> from then on.`
-  : `Nothing to edit. Your <code>package.json</code> carries a version range, so:`}</p>
+  : `Nothing to edit. Your <code>package.json</code> carries a version range, so run this in the
+     terminal, inside your project folder:`}</p>
 ${IS_PRERELEASE ? '' : `<div class="codepanel"><pre><code>npm update @dhcw/sr-tokens @dhcw/sr-icons @dhcw/sr-web @dhcw/sr-react</code></pre></div>`}
 <p>The <a href="changelog.html">changelog</a> says whether a release needs anything from you. Most
 do not.</p>
+
+<h2>Questions people ask</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Question</th><th>Answer</th></tr></thead>
+<tbody>
+<tr><td>Where do I type <code>npm install</code>?</td><td>In the terminal, inside your project folder. Never in a code file</td></tr>
+<tr><td>Which file says what to install?</td><td><code>package.json</code>. <code>npm install</code> reads it and downloads everything it lists</td></tr>
+<tr><td>Is React already on my computer?</td><td>No. Each project has its own copy, listed in its <code>package.json</code></td></tr>
+<tr><td>Where do <code>import</code> lines go?</td><td>At the top of your code files (<code>.jsx</code>). <code>package.json</code> says what to download; <code>import</code> says which part this file uses</td></tr>
+<tr><td>Do I make the project folder myself?</td><td>Only the folder that holds your projects. <code>npm create vite</code> makes the project folder</td></tr>
+<tr><td>Do I install everything again for every project?</td><td>Node.js and VS Code: no, once per computer. Packages: yes, <code>npm install</code> once in each project</td></tr>
+<tr><td>Should <code>node_modules</code> go into Git?</td><td>No. It is rebuilt by <code>npm install</code>, and the project's <code>.gitignore</code> already leaves it out</td></tr>
+</tbody></table></div>
+
+<h2 id="offline">No access to npmjs.org</h2>
+<p>Use this only if npmjs.org is unreachable from your build machine, or a policy pins you to
+artefacts fetched from a known URL. Otherwise <a href="#install">install from npm</a>, which is
+easier. Each release attaches the packages as tarballs, which plain npm installs directly from a
+GitHub release rather than from a registry.</p>
+<p>The cost is that a version is baked into eight URLs, so <strong>updating means editing all of
+them</strong> and re-running <code>npm install</code>. The one-liner in each release's notes does
+the rewrite for you; doing it by hand is where the 404s come from, because the version appears
+twice per dependency.</p>
+<p>Add all four to <code>package.json</code> and run <code>npm install</code>:</p>
+${RELEASE_DEPENDENCIES}
+<p><strong>All four are needed together.</strong> The React package depends on the other three, so
+installing it alone will fail. Take the tag from the
+<a href="https://github.com/DHCW-Digital-Health-and-Care-Wales/single-record-design-system/releases" target="_blank" rel="noopener">releases page</a>
+and keep it pinned; bump it deliberately rather than tracking a moving branch. Imports are the same
+as above.</p>
+
 <div class="callout callout--warning"><p><strong>Installing this repository from GitHub does not
 work, and any guide telling you to do so is out of date.</strong> This is a monorepo: the thing at
 the repository root is a private workspace container, not a package. Both of these fail, and they
@@ -5222,19 +5509,39 @@ npm install github:DHCW-Digital-Health-and-Care-Wales/single-record-design-syste
 "@dhcw/sr-react": "github:DHCW-Digital-Health-and-Care-Wales/single-record-design-system#main"</code></pre></div>
 <p>npm has no way to install a single workspace out of a git repository. Use the install command
 above &mdash; and if you have <code>resolve.alias</code> entries in a Vite config pointing inside
-<code>node_modules/@dhcw</code> to work around this, you can delete them.</p></div>
+<code>node_modules/@dhcw</code> to work around this, you can delete them.</p></div>`,
+});
 
-<h2 id="blazor">Blazor</h2>
-<p><code>DHCW.SingleRecord.Blazor</code> is a <strong>token and style layer, not a component
-library</strong>. It ships the stylesheets; you write the markup with the same <code>sr-</code>
-classes every other framework uses.</p>
-<h3>1. Get access to the feed</h3>
+addPage({
+  file: 'get-the-files-blazor.html', url: 'get-the-files-blazor.html', title: 'Get the files: Blazor',
+  section: 'Get started', sectionId: 'get-started', activeHref: 'get-the-files-blazor.html', prefix: '',
+  body: `
+<p class="breadcrumbs">Get started &rsaquo; <a href="get-the-files.html">Get the files</a></p>
+<h1>Blazor</h1>
+<p class="lede"><code>DHCW.SingleRecord.Blazor</code> is a <strong>token and style layer, not a
+component library</strong>. It ships the stylesheets; you write the markup with the same
+<code>sr-</code> classes every other framework uses.</p>
+${GET_FILES_OTHERS}
+
+<h2>Before you start</h2>
+<ul>
+  <li><strong>Visual Studio</strong>, with the <strong>ASP.NET and web development</strong> workload.
+  This is Visual Studio, not VS Code. On an NHS Wales laptop, ask your IT service desk if you cannot
+  install it yourself.</li>
+  <li><strong>A GitHub account</strong>, to make the token in step 1.</li>
+  <li><strong>A Blazor project</strong> open in Visual Studio. The commands below are typed in a
+  terminal inside the project folder: in Visual Studio, <strong>View &rarr; Terminal</strong>.</li>
+</ul>
+
+<h2>1. Get access to the feed</h2>
 <p>The package is on GitHub Packages, which needs a GitHub token even to read. Follow
-<a href="#nuget-access">Get access to the .NET feed</a> once; after that, installing is one
-command.</p>
-<h3>2. Install</h3>
+<a href="get-the-files-dotnet-access.html">Get access to the .NET feed</a> once; after that,
+installing is one command.</p>
+<h2>2. Install</h2>
 <div class="codepanel"><pre><code>dotnet add package DHCW.SingleRecord.Blazor</code></pre></div>
-<h3>3. Link the stylesheets</h3>
+<p>Or use <strong>Manage NuGet Packages</strong> in Visual Studio and search for
+<code>DHCW.SingleRecord.Blazor</code> in the feed you added in step 1.</p>
+<h2>3. Link the stylesheets</h2>
 <p>The package serves them as static web assets, so a Blazor host references them by URL rather than
 importing anything. Add these to <code>App.razor</code> or <code>_Host.cshtml</code>:</p>
 <div class="codepanel"><pre><code>&lt;link rel="stylesheet" href="_content/DHCW.SingleRecord.Blazor/css/single-record.css" /&gt;
@@ -5242,11 +5549,11 @@ importing anything. Add these to <code>App.razor</code> or <code>_Host.cshtml</c
 &lt;!-- Dark mode is opt-in and must load SECOND: it overrides the tokens above. --&gt;
 &lt;link rel="stylesheet" href="_content/DHCW.SingleRecord.Blazor/css/single-record-dark.css" /&gt;</code></pre></div>
 <p>Then set <code>data-theme="dark"</code> on <code>&lt;html&gt;</code> to switch.</p>
-<h3>4. Write markup</h3>
+<h2>4. Write markup</h2>
 <div class="codepanel"><pre><code>&lt;button class="sr-button sr-button--primary" @onclick="Confirm"&gt;Confirm patient&lt;/button&gt;</code></pre></div>
-<p>Every component page on this site has a Blazor tab with the markup to copy. The package carries the
-same files as the <a href="#files">downloads</a>, from the same build, so Blazor and web cannot
-drift:</p>
+<p>Every component page on this site has a code window with a <strong>Blazor</strong> tab to copy
+from. The package carries the same files as the <a href="get-the-files.html#files">downloads</a>,
+from the same build, so Blazor and web cannot drift:</p>
 <table>
   <thead><tr><th>Path</th><th>Contents</th></tr></thead>
   <tbody>
@@ -5262,21 +5569,51 @@ deliberate.</strong> It is a style layer, matching what the MAUI package does. S
 component out of ${WEB_COMPONENT_COUNT} would imply a set that does not exist &mdash; you would still
 be writing your own markup for the rest. Behaviour such as opening a modal is yours to bind with
 <code>@onclick</code> and friends.</p></div>
-<p><strong>Updating</strong> is <code>dotnet add package</code> again, or bumping the
-<code>Version</code> on the <code>PackageReference</code>.</p>
 
-<h2 id="maui">.NET MAUI</h2>
-<p><code>DHCW.SingleRecord.Maui</code> is a <strong>token and style layer, not a component
-library</strong>: three ResourceDictionaries and the brand marks. Your app keeps its own XAML.</p>
-<h3>1. Get access to the feed</h3>
+<h2 id="icons">Using an icon</h2>
+<div class="codepanel"><pre><code>@* Same sprite, served from the NuGet package's static web assets. *@
+&lt;span class="sr-icon sr-icon--sm"&gt;
+  &lt;svg aria-hidden="true" focusable="false"&gt;
+    &lt;use href="_content/DHCW.SingleRecord.Blazor/css/sprite.svg#icon-nav-search"&gt;&lt;/use&gt;
+  &lt;/svg&gt;
+&lt;/span&gt;</code></pre></div>
+
+<h2>Updating</h2>
+<p>Run <code>dotnet add package</code> again, or bump the <code>Version</code> on the
+<code>PackageReference</code>. Blazor and MAUI move together, so take the same version for both if
+you use both.</p>`,
+});
+
+addPage({
+  file: 'get-the-files-maui.html', url: 'get-the-files-maui.html', title: 'Get the files: .NET MAUI',
+  section: 'Get started', sectionId: 'get-started', activeHref: 'get-the-files-maui.html', prefix: '',
+  body: `
+<p class="breadcrumbs">Get started &rsaquo; <a href="get-the-files.html">Get the files</a></p>
+<h1>.NET MAUI</h1>
+<p class="lede"><code>DHCW.SingleRecord.Maui</code> is a <strong>token and style layer, not a
+component library</strong>: three ResourceDictionaries and the brand marks. Your app keeps its own
+XAML.</p>
+${GET_FILES_OTHERS}
+
+<h2>Before you start</h2>
+<ul>
+  <li><strong>Visual Studio</strong>, with the <strong>.NET Multi-platform App UI development</strong>
+  workload. This is Visual Studio, not VS Code. On an NHS Wales laptop, ask your IT service desk if
+  you cannot install it yourself.</li>
+  <li><strong>A GitHub account</strong>, to make the token in step 1.</li>
+  <li><strong>A MAUI project</strong> open in Visual Studio. The commands below are typed in a
+  terminal inside the project folder: in Visual Studio, <strong>View &rarr; Terminal</strong>.</li>
+</ul>
+
+<h2>1. Get access to the feed</h2>
 <p>The package is on GitHub Packages, which needs a GitHub token even to read. Follow
-<a href="#nuget-access">Get access to the .NET feed</a> once.</p>
-<h3>2. Install</h3>
+<a href="get-the-files-dotnet-access.html">Get access to the .NET feed</a> once.</p>
+<h2>2. Install</h2>
 <div class="codepanel"><pre><code>dotnet add package DHCW.SingleRecord.Maui</code></pre></div>
 <p>Targets <code>net10.0-android</code>, <code>net10.0-ios</code> and
 <code>net10.0-maccatalyst</code>. <code>net10.0</code> matches what this repository builds with; if
 your app targets an earlier .NET it can be lowered.</p>
-<h3>3. Merge the dictionaries in <code>App.xaml</code></h3>
+<h2>3. Merge the dictionaries in <code>App.xaml</code></h2>
 <div class="codepanel"><pre><code>&lt;!-- Merged BY TYPE, which is the only form that works across an assembly
      boundary. SrStyles goes last: it resolves against the other two. --&gt;
 &lt;Application xmlns:sr="clr-namespace:DHCW.SingleRecord.Maui;assembly=DHCW.SingleRecord.Maui"&gt;
@@ -5302,7 +5639,7 @@ your app targets an earlier .NET it can be lowered.</p>
 merging it first fails at runtime rather than at build. If your app already has its own
 <code>Colors.xaml</code>, merge yours <em>after</em> the Single Record ones so yours win where they
 overlap.</p>
-<h3>4. Use icons and brand marks</h3>
+<h2 id="icons">4. Use icons and brand marks</h2>
 <p><strong>Icons are geometry, not images.</strong> MAUI rasterises an SVG at build time through
 <code>MauiImage</code> and bakes the colour into the PNG. These are outline icons that have to take
 their colour from a token and follow the theme, so they ship as <code>Path</code> data:</p>
@@ -5328,10 +5665,21 @@ the background. To opt out, add this to your app's project file:</p>
 <code>Source</code> instead of by type &mdash; the copies are plain dictionaries with no
 <code>x:Class</code>, so the <code>&lt;sr:SrColors /&gt;</code> form will not compile against them.
 Same order rule applies.</p></div>
-<p><strong>Updating</strong> is <code>dotnet add package</code> again. Blazor and MAUI move together,
-so take the same version for both if you use both.</p>
 
-<h2 id="nuget-access">Get access to the .NET feed (Blazor and MAUI)</h2>
+<h2>Updating</h2>
+<p>Run <code>dotnet add package</code> again. Blazor and MAUI move together, so take the same
+version for both if you use both.</p>`,
+});
+
+addPage({
+  file: 'get-the-files-dotnet-access.html', url: 'get-the-files-dotnet-access.html', title: 'Get access to the .NET feed',
+  section: 'Get started', sectionId: 'get-started', activeHref: 'get-the-files-dotnet-access.html', prefix: '',
+  body: `
+<p class="breadcrumbs">Get started &rsaquo; <a href="get-the-files.html">Get the files</a></p>
+<h1>Get access to the .NET feed</h1>
+<p class="lede">For <a href="get-the-files-blazor.html">Blazor</a> and
+<a href="get-the-files-maui.html">.NET MAUI</a> only. You do this once; React and plain HTML do not
+need it.</p>
 <p>Both .NET packages are on GitHub Packages, which asks for a token on every install, including
 public packages. There is no special group to join. <strong>Your GitHub password will not work: it
 gets a 401.</strong> You need a token instead.</p>
@@ -5368,7 +5716,7 @@ serve a .NET app, so the npm packages are not an alternative.</p></div>
 <p><code>%GITHUB_PACKAGES_TOKEN%</code> reads an environment variable, so this file is safe to commit
 and your token is not in it. Set the variable in your shell profile locally, or from a secret in
 Azure DevOps. Never commit the token itself.</p>
-<h3>Still getting a 401?</h3>
+<h2>Still getting a 401?</h2>
 <div class="table-wrap"><table>
 <thead><tr><th>Check</th><th>Fix</th></tr></thead>
 <tbody>
@@ -5377,95 +5725,7 @@ Azure DevOps. Never commit the token itself.</p>
 <tr><td>The token is not authorised for the organisation</td><td><strong>Configure SSO</strong> next to the token on GitHub</td></tr>
 <tr><td>Visual Studio saved an old login</td><td>Remove the <code>nuget.pkg.github.com</code> entry from Windows Credential Manager and sign in again</td></tr>
 <tr><td>Your account cannot see the package</td><td>Ask the design system team to check you are in the organisation, or have an organisation admin give you read access under the package's <strong>Package settings &rarr; Manage access</strong></td></tr>
-</tbody></table></div>
-
-<h2 id="offline">No access to npmjs.org</h2>
-<p>Use this only if npmjs.org is unreachable from your build machine, or a policy pins you to
-artefacts fetched from a known URL. Otherwise <a href="#react">install from npm</a>, which is
-easier. Each release attaches the packages as tarballs, which plain npm installs directly from a
-GitHub release rather than from a registry.</p>
-<p>The cost is that a version is baked into eight URLs, so <strong>updating means editing all of
-them</strong> and re-running <code>npm install</code>. The one-liner in each release's notes does
-the rewrite for you; doing it by hand is where the 404s come from, because the version appears
-twice per dependency.</p>
-<p>Add all four to <code>package.json</code> and run <code>npm install</code>:</p>
-${RELEASE_DEPENDENCIES}
-<p><strong>All four are needed together.</strong> The React package depends on the other three, so
-installing it alone will fail. Take the tag from the
-<a href="https://github.com/DHCW-Digital-Health-and-Care-Wales/single-record-design-system/releases" target="_blank" rel="noopener">releases page</a>
-and keep it pinned; bump it deliberately rather than tracking a moving branch. Imports are the same
-as in <a href="#react">React</a>.</p>
-
-<h2 id="files">All the files</h2>
-<div class="table-wrap"><table>
-<thead><tr><th>File</th><th>What it is</th><th>Do you need it?</th></tr></thead>
-<tbody>
-<tr><td><a href="downloads/single-record.css" download><code>single-record.css</code></a></td>
-    <td>Font, tokens, typography utilities and every component, in one file.</td>
-    <td><strong>Yes.</strong> Start here.</td></tr>
-<tr><td><a href="downloads/foundations.css" download><code>foundations.css</code></a></td>
-    <td>Font, tokens and typography utilities &mdash; <em>no</em> component styles.</td>
-    <td>If you use the React package. Each component brings its own stylesheet, so this is the other half.</td></tr>
-<tr><td><a href="downloads/single-record-dark.css" download><code>single-record-dark.css</code></a></td>
-    <td>Dark-mode token overrides. Load it <em>after</em> the file above.</td>
-    <td>Only if your product supports dark mode. These values are still provisional.</td></tr>
-<tr><td><a href="downloads/icons.js" download><code>icons.js</code></a></td>
-    <td>The icon set as an ES module: <code>iconMarkup(name)</code> returns the SVG.</td>
-    <td>If you are building markup in JavaScript.</td></tr>
-<tr><td><a href="downloads/sprite.svg" download><code>sprite.svg</code></a></td>
-    <td>The same icons as one SVG sprite, referenced with <code>&lt;use&gt;</code>.</td>
-    <td>If you are writing plain HTML or Razor, with no JavaScript.</td></tr>
-<tr><td><code>downloads/components/&lt;name&gt;.css</code></td>
-    <td>One component's stylesheet on its own.</td>
-    <td>Only if you are adopting a single component and cannot take the whole file.</td></tr>
-</tbody></table></div>
-<div class="callout"><p>These files are generated from the same source this website renders, every
-time the site is built. There is no hand-maintained copy to fall out of date — but equally, they are
-a snapshot: re-download after a release rather than assuming what you have is current.</p></div>
-
-<h2 id="icons">Using an icon</h2>
-<p>Icons are the only part of the HTML layer that is not plain markup, because the set is generated.
-Two ways to place one, and neither needs a build step:</p>
-${codePanel('get-files-icon', {
-  HTML: '<!-- With the sprite: no JavaScript at all. -->\n<span class="sr-icon sr-icon--sm">\n  <svg><use href="/assets/sprite.svg#icon-nav-search"></use></svg>\n</span>',
-  React: 'import Icon from "@dhcw/sr-react/icon";\n\n<Icon name="nav/search" size="sm" />',
-  Blazor: '@* Same sprite, served from the NuGet package\'s static web assets. *@\n<span class="sr-icon sr-icon--sm">\n  <svg aria-hidden="true" focusable="false">\n    <use href="_content/DHCW.SingleRecord.Blazor/css/sprite.svg#icon-nav-search"></use>\n  </svg>\n</span>',
-  MAUI: `<!-- Icons.xaml is merged once in App.xaml; after that any icon is a key. -->
-<Path Data="{sr:Icon NavSearch}"
-      Aspect="Uniform" HeightRequest="16" WidthRequest="16"
-      StrokeThickness="2" StrokeLineCap="Round" StrokeLineJoin="Round"
-      Stroke="{AppThemeBinding Light={StaticResource SrColorTextPrimary}, Dark={StaticResource SrColorTextPrimaryDark}}" />`,
-})}
-<div class="callout"><p><strong>The sprite has to be served over HTTP from your own origin.</strong>
-Browsers refuse a cross-file <code>&lt;use&gt;</code> reference on a page opened straight from disk
-(<code>file://</code>) or from another domain, and it fails silently — the icon is simply absent. If
-your icons do not appear, check that first before checking the markup.</p></div>
-
-<h2>Where the JavaScript is</h2>
-<p>Mostly, there isn't any, and that is deliberate. The HTML layer is markup and CSS: a button is a
-<code>&lt;button&gt;</code>, a table is a <code>&lt;table&gt;</code>. Behaviour that genuinely needs
-code, such as opening a modal or a date picker, lives in the framework wrappers rather than in a
-loose script you have to wire up:</p>
-<ul>
-  <li><strong>React</strong> — the components in <code>packages/react</code>. JSX source, which any
-  React setup compiles as part of its own build; there is no pre-built browser file, and one is only
-  needed by a project with no build step at all.</li>
-  <li><strong>Blazor</strong> — nothing to wire up, because there are no Blazor components. You
-  write the markup with the <code>sr-*</code> classes and bind your own handlers, exactly as the
-  Blazor tab in every code window on this site shows.</li>
-  <li><strong>MAUI</strong> — native XAML, with its own token and style layer. It does not use the
-  web layer at all.</li>
-</ul>
-
-<h2>If something is not working</h2>
-<p>Every component page has a code window with an HTML, React, Blazor and MAUI tab; the markup there
-is checked on every build. If a file or a package is wrong, missing or out of date, say so on
-<a href="contributions.html">Contributions</a>.</p>
-
-<p>Working in a checkout of the repository itself, rather than using it as a dependency? Clone
-<a href="https://github.com/DHCW-Digital-Health-and-Care-Wales/single-record-design-system" target="_blank" rel="noopener">the org repo</a>, then:</p>
-<div class="codepanel"><pre><code>npm install
-npm run build:web    # writes packages/web/dist/</code></pre></div>`,
+</tbody></table></div>`,
 });
 
 
