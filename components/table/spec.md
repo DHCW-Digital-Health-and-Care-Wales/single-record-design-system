@@ -160,7 +160,7 @@ Minimum touch target: the 32px compact action target is a documented exception f
 - A `<caption>` is styled (left-aligned, Label type) rather than left at the browser
   default. Where the surrounding page already names the table, keep the caption and
   hide it with `.sr-visually-hidden` rather than omitting it.
-- Filtering and pagination remain planned and are not part of this reference.
+- Filtering remains planned. Pagination is designed separately ([spec](../pagination/spec.md)), not yet coded.
 
 ---
 
@@ -168,4 +168,4 @@ Minimum touch target: the 32px compact action target is a documented exception f
 
 - `/components/button/spec.md` — row actions are icon-only buttons
 - `/foundations/iconography/` — icon set and colour tokens
-- `/components/pagination/` (planned) — list/table pagination
+- [`/components/pagination/`](../pagination/spec.md) (in design, no code yet) — list/table pagination

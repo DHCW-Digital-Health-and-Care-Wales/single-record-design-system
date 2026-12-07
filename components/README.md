@@ -43,7 +43,7 @@ Each component lives in its own folder: `/components/{component-name}/`.
 | `side-navigation` | Planned | Section/module navigation |
 | `breadcrumb` | Planned | Hierarchical location indicator |
 | `tabs` | Planned | In-page section switching |
-| `pagination` | Planned | List/table pagination |
+| `pagination` | In design | List/table pagination. Figma + [spec](pagination/spec.md) + [guidelines](pagination/guidelines.md); no code yet |
 | `skip-link` | Planned | Accessibility — keyboard shortcut to main content |
 
 ### Layout and containers

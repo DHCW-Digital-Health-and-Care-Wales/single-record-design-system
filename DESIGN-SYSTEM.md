@@ -4,7 +4,7 @@ The Single Record Design System provides the shared design language, component l
 
 This document is the primary reference for everyone working on Single Record — designers, engineers, and delivery leads.
 
-**Last reviewed:** 2026-11-06. Update this file whenever a component ships, a
+**Last reviewed:** 2026-12-01. Update this file whenever a component ships, a
 token is added, or a system-wide rule changes — not on a schedule. If it
 disagrees with `/foundations/tokens/` or `/components/`, those win and this file
 is out of date.
@@ -231,6 +231,7 @@ reference HTML/CSS in `packages/web/src/` — the layer Blazor and MAUI also con
 | Badge | ✅ (guidelines ✅; no Figma component yet) | ✅ | ✅ |
 | Error summary | ✅ | ✅ | ✅ |
 | Notification banner | ✅ | ✅ | ✅ |
+| Pagination | ✅ (guidelines ✅) — Figma only, 2026-12 | — | — |
 | Patient banner | ✅ | ✅ | ✅ |
 | Progress indicators — bar, stepper (horizontal, vertical, compact), timeline | ✅ (guidelines ✅) | ✅ | ✅ |
 | Radio | ✅ (guidelines ✅) | ✅ | ✅ |
@@ -247,8 +248,9 @@ reference HTML/CSS in `packages/web/src/` — the layer Blazor and MAUI also con
 | Time select | — | ✅ | ✅ |
 
 **Known gaps, stated plainly:** eleven components ship code without a spec.
-Every spec now has code — Progress indicators, the last spec without it, shipped
-2026-09-29 (no MAUI styles yet). A component without a spec has no agreed
+One spec has no code: **Pagination** (designed in Figma 2026-12; web CSS and React
+next). Progress indicators, the previous spec without code, shipped 2026-09-29 (no MAUI
+styles yet). A component without a spec has no agreed
 contract, and a spec without code cannot be consumed. Both lists are worked down as components are
 touched.
 
