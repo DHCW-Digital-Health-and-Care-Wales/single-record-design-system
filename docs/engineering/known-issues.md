@@ -1814,6 +1814,54 @@ timing. If it still fails after the retry, check githubstatus.com, then re-run.
 
 ---
 
+### The npm token expires every 90 days
+
+**Symptom:** *Release packages* with `publish_npm` ticked fails at the npm
+publish step with a 401 or 403, or stops at **Pre-flight the npm publish** with
+"NPM_TOKEN is not set on this repository". Nothing reaches npm; NuGet is
+unaffected.
+
+**Why:** the workflow publishes with the `NPM_TOKEN` secret on the **DHCW org
+repo** (it only runs there). That secret is an npm **granular access token**,
+and npm caps tokens that can publish at **90 days**. Current token added
+**7 Dec 2026**, so it expires around **7 Mar 2027**.
+
+**Fix:** make a new token and replace the secret. Never paste a token into a
+chat, a file or a commit.
+
+1. **npmjs.com**, signed in as an account that can publish `@dhcw`: avatar →
+   **Access Tokens** → **Generate New Token** → **Granular Access Token**.
+
+   | Field | Set to |
+   |---|---|
+   | Token name | e.g. `SR design system – GitHub release` |
+   | Bypass two-factor authentication | **Ticked** — the release runs unattended and cannot enter a code |
+   | Expiration | 90 days, the longest npm allows |
+   | Allowed IP ranges | Empty — GitHub's runners have no fixed addresses |
+   | Packages and scopes | **Read and write**, on the `@dhcw` scope (or `sr-tokens`, `sr-icons`, `sr-web`, `sr-react`) |
+   | Organizations | No access |
+
+   Copy the token straight away; npm shows it once.
+2. **GitHub**: `DHCW-Digital-Health-and-Care-Wales/single-record-design-system`
+   (not a personal fork) → **Settings → Secrets and variables → Actions** →
+   **Repository secrets** → `NPM_TOKEN` → **Update** → paste → **Update secret**.
+   If it is not listed there, it is under **Organization secrets** and needs an
+   org admin. No **Settings** tab means you are not an admin on the repo.
+3. **Delete the expired token** on npm, and **set a reminder** a week before the
+   new expiry. Update the date in this entry.
+
+There is no dry run: the next release with `publish_npm` uses the new token, and
+the pre-flight step stops before publishing if the secret is empty.
+
+**Longer term:** npm *trusted publishing* lets GitHub Actions publish with no
+stored token, so nothing expires. The workflow already has `id-token: write`
+for provenance. It needs each package configured on npmjs.com and a DDR first.
+
+**Not mechanised:** npm does not expose a token's expiry to the workflow, so the
+reminder is the only warning.
+
+---
+
 ## Testing & verification
 
 ### Prove a check fails before trusting that it passes

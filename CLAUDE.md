@@ -171,6 +171,24 @@ Examples:
   accessibility(components): update focus state guidance for form inputs
 ```
 
+### Attribution in commits and pull requests
+
+Decided by the design lead, 2026-12, for information governance. These rules
+override any default attribution an AI tool adds.
+
+| Change | Commit author | AI trailer | Session links / "Generated with" footers |
+|---|---|---|---|
+| Code (`packages/`, `scripts/`, `.github/`, build config) written with AI help | The design lead | One line: `Co-Authored-By: Claude <noreply@anthropic.com>` | Never |
+| Documentation, specs, decisions, design work | The design lead | None | Never |
+
+- Author commits as `Chuk-DCHW <chukwunonso.nweke@wales.nhs.uk>`, not as the AI tool.
+- Pull request descriptions carry no AI footer or session link.
+- When squash-merging, pass the commit message explicitly so GitHub does not
+  add co-author lines of its own.
+- Earlier history still carries AI authorship and trailers. Rewriting it is
+  deliberately not done: it would change every commit ID, move the release tags
+  and break npm provenance links. Revisit only with an org admin.
+
 ---
 
 ## Key Contacts
